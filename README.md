@@ -1,8 +1,14 @@
-# Exercise App
+# Pose Rep Tracker
 
-Exercise App is a browser-based workout tracker that uses your webcam and MediaPipe pose estimation to count reps and provide exercise-specific form cues.
+**Repository:** https://github.com/amansaini3103/pose-rep-tracker
 
-The pose model uses machine learning to estimate body landmarks. Rep counting and form feedback are then handled by exercise-specific angle thresholds and rules; the app does not use a chatbot or generative AI.
+Pose Rep Tracker is a browser-based workout tracker that uses your webcam and MediaPipe pose estimation to count repetitions and provide exercise-specific form cues.
+
+The pose model uses machine learning to estimate body landmarks. Rep counting and form feedback are handled by exercise-specific angle thresholds and rules; the app does not use a chatbot or generative AI.
+
+## Demo
+
+![Bicep curl rep tracking demo](./curl%20demo.gif)
 
 ## Features
 
@@ -41,6 +47,15 @@ Transitions are based on exercise-specific angle thresholds.
 
 The app smooths angle measurements with a sliding-window median filter and moving averages to reduce noise. It also checks camera positioning and technique, showing guidance when a problem is detected. Sustained technique issues are summarized when you finish a workout.
 
+## Tech stack
+
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- MediaPipe Tasks Vision
+- Jest
+
 ## Requirements
 
 - Node.js 20.19+ or 22.12+
@@ -52,9 +67,8 @@ The app smooths angle measurements with a sliding-window median filter and movin
 From the repository root:
 
 ```bash
-git clone <repository-url>
-cd <repository-directory>
-cd client
+git clone https://github.com/amansaini3103/pose-rep-tracker.git
+cd pose-rep-tracker/client
 npm install
 npm run dev
 ```
@@ -69,9 +83,37 @@ Open the local URL printed by Vite (by default, `http://localhost:5173`).
 4. Follow the on-screen feedback while exercising.
 5. Select **Finish workout** to see your rep count and any sustained technique issues.
 
+## Project structure
+
+```text
+pose-rep-tracker/
+├── client/       # React, TypeScript, and Vite application
+├── README.md
+└── curl demo.gif # Demo recording
+```
+
 ## Limitations
 
 - Pose estimation works best in good lighting with an uncluttered background.
 - Occluded or out-of-frame joints can reduce tracking accuracy.
 - The app is designed primarily for desktop; camera and model performance vary by device.
 - Form feedback is an estimate based on detected landmarks, not a medical assessment.
+
+## Contributing
+
+Issues and pull requests are welcome. Before submitting a change, run:
+
+```bash
+cd client
+npm run lint
+npm test -- --runInBand
+npm run build
+```
+
+## Author
+
+- [amansaini3103](https://github.com/amansaini3103)
+
+## License
+
+No license file is currently included in this repository.
