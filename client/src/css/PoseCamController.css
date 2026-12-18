@@ -1,0 +1,114 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=block");
+
+.main_container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.workout_container{
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.startButton {
+  background-color: black;
+  border-radius: 5px;
+  color: white;
+  margin-bottom: 5px;
+  font-family: 'Montserrat';
+  font-size: x-large;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+canvas,
+video {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+canvas {
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.webcam_canvas_container {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+.form_feedback {
+  position: absolute;
+  z-index: 3;
+  top: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 1rem);
+  padding: 0.5rem 0.75rem;
+  border-radius: 5px;
+  background-color: #111d;
+  color: white;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-align: center;
+}
+.workout_analysis {
+  width: min(42rem, calc(100% - 2rem));
+  margin: 1rem auto;
+  padding: 1rem;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  background: #fff;
+  color: #222;
+  font-family: sans-serif;
+}
+.workout_analysis h2,
+.workout_analysis h3 {
+  margin: 0 0 0.5rem;
+}
+.workout_analysis p {
+  margin: 0.5rem 0;
+}
+.workout_analysis li {
+  margin: 0.5rem 0;
+}
+.analysis_note {
+  color: #555;
+  font-size: 0.875rem;
+}
+.rep_counter_container {
+  margin-bottom: 5px;
+  width: 100%;
+  display: flex;
+}
+
+.rep_counter {
+  font-size: larger;
+  color: white;
+  font-family: sans-serif;
+  font-weight: 900;
+  background-color: burlywood;
+  padding: 0rem 0.2rem;
+  margin-left: 0.15rem;
+  border-radius: 5px;
+}
+
+.action_container {
+  width: 100%;
+  height: 100%;
+}
+
+.error_toast{
+background-color: red !important;
+}
