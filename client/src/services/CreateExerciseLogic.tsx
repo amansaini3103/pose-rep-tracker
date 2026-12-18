@@ -1,3 +1,1 @@
-export const CreateExerciseDetector = ({exercise}: {exercise: string}) => {
-
-}
+export const CreateExerciseDetector = () => null;
