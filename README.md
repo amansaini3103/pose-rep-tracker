@@ -1,109 +1,77 @@
-# Exercise_App
+# Exercise App
 
-A real-time, browser-based exercise tracker that uses a webcam and Google MediaPipe's pose estimation to count reps, track form, and provides guidance through workouts.
+Exercise App is a browser-based workout tracker that uses your webcam and MediaPipe pose estimation to count reps and provide exercise-specific form cues.
 
----
+The pose model uses machine learning to estimate body landmarks. Rep counting and form feedback are then handled by exercise-specific angle thresholds and rules; the app does not use a chatbot or generative AI.
 
 ## Features
 
-- **Real-time pose estimation**: Via MediaPipe PoseLandmarker
-- **Rep counting**: Uses a 3-state finite state machine (resting -> concentric -> eccentric)
-- **Form correction**: With live overlay messages when user's positioning is off
-- **Signal smoothing**: Via sliding window median filter + linear/exponential moving average, reducing noise from raw landmark detection
-- **Visual rep tracker**: An animated bar that moves with your joint angle so user can see exactly where they are in the rep
-- **4 supported exercises (note: some exercises in development)** (see below)
+- Real-time pose estimation with MediaPipe PoseLandmarker
+- Rep counting with a three-state movement cycle: resting, concentric, and eccentric
+- Camera-position guidance and live technique cues
+- Landmark smoothing with a sliding-window median filter and moving averages
+- A visual indicator for the current rep angle and target
+- A workout summary with completed reps and sustained technique issues
 
----
-## Live Demo
-![live demo of left bicep curl](<curl demo.gif>)
-## Supported Exercises
+## Available exercises
 
-1. Left Bicep Curl
-2. Right Bicep Curl \*
-3. Push-Up \*
-4. Squat \*
+- Bicep Curl
+- Push Up
+- Squat
 
-### \*: In development
+The app guides you to position your left side toward the camera. Personal calibration and additional exercise variations are not currently available.
 
-## How It Works
+## How it works
 
-### Pose Detection
+### Pose estimation
 
-MediaPipe's `PoseLandmarker` model runs on the webcam via `requestAnimationFrame`. It outputs 33 landmarks in both screen-space (`landmarks`) and 3D space (`worldLandmarks`). In this application, the 3D world landmarks are used for all angle and distance calculations to stay invariant to camera distance and position.
+MediaPipe's PoseLandmarker analyzes webcam frames in the browser and estimates 33 body landmarks. The app uses the estimated world landmarks to calculate joint angles for rep tracking and technique feedback.
 
-### Rep Counting (State Machine)
+### Rep counting
 
-Each exercise uses a 3-state machine:
+Each exercise uses a three-state machine:
 
-```
-State 0 (Rest) -> State 1 (Concentric) -> State 2 (Eccentric) -> State 0 + rep++
+```text
+Resting -> Concentric -> Eccentric -> Resting + rep
 ```
 
-Transitions are triggered by crossing configurable angle/distance thresholds defined per exercise in `ExerciseEnum`.
+Transitions are based on exercise-specific angle thresholds.
 
-### Signal Processing
+### Smoothing and form feedback
 
-Raw landmark coordinates are noisy so each frame's computed angle or ratio is:
+The app smooths angle measurements with a sliding-window median filter and moving averages to reduce noise. It also checks camera positioning and technique, showing guidance when a problem is detected. Sustained technique issues are summarized when you finish a workout.
 
-1. Added to a **sliding window** (last N frames)
-2. **Median filtered** to remove outlier spikes
-3. **Linearly/Exponentially smoothed** (moving average) to smooth data
+## Requirements
 
-This makes rep counting more robust under imperfect lighting or fast movement.
+- Node.js 20.19+ or 22.12+
+- A webcam and permission to use it
+- A modern Chromium-based browser (Chrome or Edge recommended)
 
-### Form Correction
+## Run locally
 
-`FormCorrector` checks each frame for exercise-specific visibility and positioning rules. If a violation is detected (e.g. wrong side of body facing camera, arm out of frame), a modal overlay appears with a correction message. Processing is paused until form is corrected.
-
----
-
-## Tech Stack
-
-- **React + TypeScript**: Setup with Vite
-- **MediaPipe Tasks Vision**: Pose landmark detection
-- **Jest**: For testing
-- **CSS Modules**: component-scoped styling
-
----
-
-## Installation
-
-### Prerequisites
-
-- Node.js 18+
-- A webcam
-- A modern browser (Chrome or Edge recommended for best MediaPipe performance)
+From the repository root:
 
 ```bash
-git clone https://github.com/yourusername/reptrack.git
-cd reptrack
+git clone <repository-url>
+cd <repository-directory>
+cd client
 npm install
 npm run dev
 ```
 
-Go to `http://localhost:5173` in your browser.
+Open the local URL printed by Vite (by default, `http://localhost:5173`).
 
-### Usage
+## Use the app
 
-1. Click **Start Workout**
-2. Grant camera permissions when prompted
-3. Select an exercise from the dropdown
-4. Position yourself so your full body (or relevant limbs) are visible
-5. Follow on-screen form correction, then start your set
-6. Reps are counted automatically; the animated bar shows your current joint angle relative to the rep threshold
+1. Select **Track a workout** or **Start a workout**.
+2. Choose an exercise and follow the camera-positioning guidance.
+3. Select **Start workout** and allow camera access when prompted.
+4. Follow the on-screen feedback while exercising.
+5. Select **Finish workout** to see your rep count and any sustained technique issues.
 
----
+## Limitations
 
-## Features To Come
-
-- Mobile layout optimization
-- Additional exercises: Pushups, Squats
-
----
-
-## IMPORTANT LIMITATIONS
-
-- Works best in **good lighting** with a clear background
-- Landmark detection accuracy drops when joints are **occluded/blocked** (e.g. side-on pushup view)
-- Currently optimized for **desktop**. Mobile performance varies by device
-- Requires a **Chromium-based browser** for best performance with Google MediaPipe
+- Pose estimation works best in good lighting with an uncluttered background.
+- Occluded or out-of-frame joints can reduce tracking accuracy.
+- The app is designed primarily for desktop; camera and model performance vary by device.
+- Form feedback is an estimate based on detected landmarks, not a medical assessment.
