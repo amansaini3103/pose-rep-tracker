@@ -244,10 +244,20 @@ const PoseCamController = () => {
   }
 
   return (
-    <div className="main_container">
-      {!isLoaded && <p>Loading poseLandmarker</p>}
+    <main className="main_container">
+      <div className="workout_intro">
+        <p className="workout_eyebrow">LIVE POSE TRACKING</p>
+        <h1 className="workout_title">Ready for your next rep?</h1>
+        <p className="workout_subtitle">
+          Choose an exercise, set up in view of your camera, and let your form
+          cues guide the session.
+        </p>
+      </div>
+      {!isLoaded && (
+        <p className="loading_status">Preparing pose tracking...</p>
+      )}
       {noCam ? (
-        <p>No camera access found.</p>
+        <p className="camera_notice">No camera access found.</p>
       ) : (
         <>
           {!camEnabled && (
@@ -258,7 +268,7 @@ const PoseCamController = () => {
           )}
           <div className="workout_container">
             <button onClick={toggleCam} className="startButton">
-              {camEnabled ? "FINISH WORKOUT" : "START WORKOUT"}
+              {camEnabled ? "Finish workout" : "Start workout"}
             </button>
             {camEnabled && (
               <>
@@ -270,7 +280,11 @@ const PoseCamController = () => {
                     <ClientWebcam camRef={webcamRef} setNoCam={setNoCam} />
                     <canvas ref={canvasRef}></canvas>
                     {techniqueFeedback.length > 0 && (
-                      <div className="form_feedback" role="status" aria-live="polite">
+                      <div
+                        className="form_feedback"
+                        role="status"
+                        aria-live="polite"
+                      >
                         {techniqueFeedback.join(" ")}
                       </div>
                     )}
@@ -314,7 +328,7 @@ const PoseCamController = () => {
           )}
         </>
       )}
-    </div>
+    </main>
   );
 };
 

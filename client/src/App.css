@@ -1,16 +1,60 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=block');
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap");
 
-#root, body, html {
-  margin: 0;
-  padding: 0;
-  text-align: center;
-  height: 100%;
-  width: 100%;
-  background-color: beige;
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #18332c;
+  background: #f3f5ef;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --color-ink: #18332c;
+  --color-muted: #687a72;
+  --color-page: #f3f5ef;
+  --color-surface: #ffffff;
+  --color-line: #dce5dc;
+  --color-accent: #c9ef5b;
+  --color-accent-hover: #b8df45;
+  --color-deep: #173a31;
 }
 
-.app_container{
-  height: 100%;
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% -20%, #ffffff 0, transparent 55%),
+    var(--color-page);
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #6f9e20;
+  outline-offset: 4px;
+}
+
+.app_container {
   display: flex;
+  min-height: 100vh;
   flex-direction: column;
 }

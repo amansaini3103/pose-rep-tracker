@@ -29,7 +29,7 @@ const DropdownMenu = ({ exercise, setExercise }: DropdownMenuProps) => {
     <div className="dropdown_main_container">
       <label htmlFor="exercise_select">Choose Exercise</label>
       <Listbox onChange={(e) => setExercise(e)} value={exercise}>
-        <ListboxButton className="listbox_button">
+        <ListboxButton id="exercise_select" className="listbox_button">
           {exercise ? exercise : "Please choose an exercise"} <img src={downArrow} alt="arrow pointing down" width={20} className="arrow"/>
         </ListboxButton>
         <ListboxOptions anchor="bottom" transition className="listbox_options">

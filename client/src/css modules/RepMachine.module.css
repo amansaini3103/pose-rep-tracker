@@ -1,25 +1,39 @@
-.main_container{
-    height: 200px;
-    width: 10px;
-    border: 1px solid black;
-    position: absolute;
-    border-radius: 2px;
-    margin-left: 2px;
+.main_container {
+  position: absolute;
+  z-index: 2;
+  bottom: 1rem;
+  left: 1rem;
+  width: 12px;
+  height: 200px;
+  border: 1px solid #ffffff88;
+  border-radius: 999px;
+  background: #08171288;
+  box-shadow: 0 2px 12px #0005;
 }
 
-.state_bar{
-    position: absolute;
-    height: 20px;
-    width: 10px;
-    background-color: navy;
-    border-radius: 2px;
-    z-index: 1;
+.state_bar {
+  position: absolute;
+  z-index: 1;
+  width: 10px;
+  height: 20px;
+  border-radius: 999px;
+  background: #c9ef5b;
+  box-shadow: 0 0 12px #c9ef5b99;
 }
-/* Programatically select sweet spot "top" property: */
-.sweet_spot_bar{
-    position: absolute;
-    background-color: lightgreen;
-    height: 20px;
-    width: 10px;
-    border-radius: 2px;
+
+.sweet_spot_bar {
+  position: absolute;
+  width: 10px;
+  height: 20px;
+  border: 1px solid #ffffff;
+  border-radius: 999px;
+  background: #ffffff80;
+}
+
+@media (max-width: 640px) {
+  .main_container {
+    bottom: 0.75rem;
+    left: 0.75rem;
+    height: 170px;
+  }
 }
