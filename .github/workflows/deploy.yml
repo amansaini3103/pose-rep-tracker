@@ -74,7 +74,8 @@ jobs:
               "git checkout --force --detach " + deploy_sha,
               "docker build --pull -t exercise-app:latest ./client",
               "docker rm -f exercise-app >/dev/null 2>&1 || true",
-              "docker run -d --name exercise-app --restart unless-stopped -p 80:80 exercise-app:latest",
+              "docker run -d --name exercise-app --restart unless-stopped -p 127.0.0.1:8080:80 exercise-app:latest",
+              "if docker ps --format '{{.Names}}' | grep -qx caddy; then docker exec caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile; elif docker ps -a --format '{{.Names}}' | grep -qx caddy; then docker start caddy && docker exec caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile; else docker run -d --name caddy --restart unless-stopped --network host -v /opt/pose-rep-tracker/Caddyfile:/etc/caddy/Caddyfile:ro -v caddy_data:/data -v caddy_config:/config caddy:2; fi",
           ]
           request = {
               "DocumentName": "AWS-RunShellScript",

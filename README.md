@@ -77,9 +77,9 @@ Open the local URL printed by Vite (by default, `http://localhost:5173`).
 
 ## Deploy to EC2 with GitHub Actions
 
-The workflow in `.github/workflows/deploy.yml` runs the production build for pull requests and deploys pushes to `main` directly to an EC2 instance. It uses AWS Systems Manager to connect to the instance, clones this public repository, builds the Docker image there, and restarts the container. This deployment does not use ECS or ECR.
+The workflow in `.github/workflows/deploy.yml` runs the production build for pull requests and deploys pushes to `main` directly to an EC2 instance. It uses AWS Systems Manager to connect to the instance, clones this public repository, builds the Docker image there, and restarts the container. Caddy serves the app over HTTPS using the hostname in `Caddyfile`. This deployment does not use ECS or ECR.
 
-The EC2 instance must have Docker and Git installed, an instance profile with `AmazonSSMManagedInstanceCore`, and be online in Systems Manager. Configure the instance security group for web traffic and set up HTTPS for webcam access.
+The EC2 instance must have Docker and Git installed, an instance profile with `AmazonSSMManagedInstanceCore`, and be online in Systems Manager. Its security group must allow inbound HTTP (80) and HTTPS (443). The hostname in `Caddyfile` must resolve to the instance's public IP so Caddy can obtain a TLS certificate.
 
 In the GitHub repository, add the Actions variables `AWS_REGION` and `EC2_INSTANCE_ID`, and the Actions secrets `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`. These keys belong to a dedicated IAM user with permission to send and check Systems Manager commands for this instance. This avoids GitHub OIDC; protect the secrets and rotate the access key periodically.
 
